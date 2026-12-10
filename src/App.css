@@ -1,0 +1,14 @@
+@keyframes pulseLive {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.live-indicator-dot {
+  animation: pulseLive 2s infinite ease-in-out;
+}

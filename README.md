@@ -1,0 +1,77 @@
+# Mark Exhaust Systems
+
+A responsive React + Vite manufacturing dashboard styled with MUI. The dashboard currently uses static demonstration data and includes animated charts, a collapsible sidebar, a demo login, and coming-soon views for unfinished modules.
+
+## Run locally
+
+### Requirements
+
+- Node.js 20.19 or newer in the 20.x line, or 22.12 or newer (required by Vite 8).
+- npm 10 or newer. npm 11 is also supported.
+
+Check the installed versions before setup:
+
+```sh
+node --version
+npm --version
+```
+
+### Setup
+
+From the project directory, install the locked dependencies and start the development server:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite in your browser. To set up a fresh local copy, clone the repository first and change into its directory:
+
+```sh
+git clone <repository-url>
+cd mark-exhaust-systems-dashboard
+npm ci
+npm run dev
+```
+
+Useful scripts:
+
+- `npm run build` creates the production bundle.
+- `npm run lint` runs Oxlint.
+- `npm run preview` serves the production bundle locally.
+
+## Demo login
+
+- Username: `admin`
+- Password: `mark@123`
+
+This is a client-side demonstration check, not production authentication. Replace it with a server-side authentication flow before exposing the application to real users.
+
+## Project map
+
+```text
+src/
+  assets/          Brand assets used by the app
+  data/            Static dashboard fixtures and API adapter placeholder
+  features/
+    auth/          Login experience
+    comingSoon/    Shared placeholder page for unfinished modules
+    dashboard/     Shared cards, tables, and charts
+      dashboard/   Dashboard tab page
+      live-data/   Live machine readings and shift production log
+      production/  Production tab page
+      machine-status/ Machine status tab page
+      quality/     Quality tab page
+      maintenance/ Maintenance tab page
+    layout/        Header, sidebar, and navigation shell
+  theme/           Central MUI palette and component defaults
+  App.jsx          Authentication and active-page coordinator
+  App.css          Responsive dashboard and transition styles
+  index.css        Browser-level resets
+```
+
+## Replacing static data with an API
+
+Dashboard fixtures and the `dashboardApi.getSummary()` placeholder live in `src/data/dashboardData.js`. Replace the fixture return with a request to the production API, then load the returned values from `src/features/dashboard/dashboard/DashboardPage.jsx`. Keep credentials, authorization tokens, and access checks on the server; do not treat the demo login as a security boundary.
+
+The local logo is `src/assets/mark-exhaust-logo.svg`; replace that asset with the approved company logo file when available.
