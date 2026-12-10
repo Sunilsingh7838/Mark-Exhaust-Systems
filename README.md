@@ -37,8 +37,21 @@ npm run dev
 Useful scripts:
 
 - `npm run build` creates the production bundle.
+- `npm run build:staging` creates the staging bundle.
 - `npm run lint` runs Oxlint.
 - `npm run preview` serves the production bundle locally.
+
+## Deployment environments
+
+Vite loads `.env.development` for local development, `.env.staging` with
+`npm run build:staging`, and `.env.production` with `npm run build`. These files
+set the asset base path; keep secrets out of them because `VITE_` variables are
+included in client-side bundles.
+
+The staging and production builds use `/Mark-Exhaust-Systems/`, the project
+site path for GitHub Pages. Configure GitHub Pages to deploy the `dist` output
+from a GitHub Actions workflow. The app uses in-memory navigation rather than
+URL routes, so it does not need `HashRouter` or a Pages fallback for deep links.
 
 ## Demo login
 
