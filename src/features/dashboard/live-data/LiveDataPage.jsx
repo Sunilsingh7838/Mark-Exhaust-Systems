@@ -1,5 +1,5 @@
-import React from 'react';
-import { Box, Card, CardContent, Grid, Stack, Typography } from '@mui/material';
+import React, { useEffect, useRef, useState } from 'react';
+import { Alert, Box, Card, CardContent, Grid, Slide, Snackbar, Stack, Typography } from '@mui/material';
 import SettingsIcon from '@mui/icons-material/Settings';
 import FactoryOutlinedIcon from '@mui/icons-material/FactoryOutlined';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
@@ -10,6 +10,10 @@ import BoltIcon from '@mui/icons-material/Bolt';
 import PowerIcon from '@mui/icons-material/Power';
 import DataTableCard from '../DataTableCard';
 import { LIVE_DATA_CARDS, LIVE_MACHINE_INFO_CARDS, LIVE_PRODUCTION_LOG } from '../../../data/dashboardData';
+import { getLiveMachineData } from '../../../services/api/liveDataApi';
+
+const MACHINE_ID = import.meta.env.VITE_DASHBOARD_MACHINE_ID || 'Cell-03';
+const LIVE_DATA_REFRESH_INTERVAL = 10000;
 
 const CARD_ICONS = {
   settings: SettingsIcon,
@@ -81,6 +85,71 @@ function LiveDataCard({ card }) {
 }
 
 export default function LiveDataPage() {
+  const [machineData, setMachineData] = useState(null);
+  const [loadError, setLoadError] = useState('');
+  const errorNotified = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+
+    const loadMachineData = async () => {
+      try {
+        const data = await getLiveMachineData(MACHINE_ID, { signal: controller.signal });
+        if (active) {
+          setMachineData(data);
+          setLoadError('');
+          errorNotified.current = false;
+        }
+      } catch (error) {
+        if (active && error.name !== 'AbortError' && !errorNotified.current) {
+          setLoadError(error.message || 'Unable to load live machine data.');
+          errorNotified.current = true;
+        }
+      }
+    };
+
+    loadMachineData();
+    const refreshTimer = window.setInterval(loadMachineData, LIVE_DATA_REFRESH_INTERVAL);
+
+    return () => {
+      active = false;
+      controller.abort();
+      window.clearInterval(refreshTimer);
+    };
+  }, []);
+
+  const liveDataCards = LIVE_DATA_CARDS.map((card) => {
+    let value = '—';
+    if (card.id === 'machine-status') {
+      value = machineData?.machineStatus === true
+        ? 'RUNNING'
+        : machineData?.machineStatus === false
+          ? 'STOPPED'
+          : '—';
+    } else if (card.id === 'production-count') {
+      value = machineData?.counter ?? '—';
+    } else if (card.id === 'cycle-time') {
+      value = machineData?.cycleTime ?? '—';
+    } else if (card.id === 'current') {
+      value = machineData?.current ?? 0;
+    } else if (card.id === 'voltage') {
+      value = machineData?.voltage ?? 0;
+    }
+
+    return { ...card, value };
+  });
+
+  const machineInfoCards = LIVE_MACHINE_INFO_CARDS.map((card) => {
+    const dataKey = {
+      'plant-name': 'plantName',
+      'machine-name': 'machineName',
+      'machine-id': 'machineId',
+    }[card.id];
+
+    return { ...card, value: machineData?.[dataKey] ?? '—' };
+  });
+
   return (
     <Box>
       <Stack
@@ -112,8 +181,21 @@ export default function LiveDataPage() {
         /> */}
       </Stack>
 
+      <Snackbar
+        open={Boolean(loadError)}
+        autoHideDuration={5000}
+        onClose={() => setLoadError('')}
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+        slots={{ transition: Slide }}
+        slotProps={{ transition: { direction: 'left' } }}
+      >
+        <Alert severity="error" onClose={() => setLoadError('')} sx={{ width: '100%' }}>
+          Unable to refresh live machine data: {loadError}
+        </Alert>
+      </Snackbar>
+
       <Grid container spacing={{ xs: 1.5, sm: 2 }} sx={{ mb: 1 }}>
-        {LIVE_MACHINE_INFO_CARDS.map((card) => (
+        {machineInfoCards.map((card) => (
           <Grid key={card.id} size={{ xs: 12, sm: 6, lg: 4 }}>
             <LiveDataCard card={card} />
           </Grid>
@@ -121,7 +203,7 @@ export default function LiveDataPage() {
       </Grid>
 
       <Grid container spacing={{ xs: 1.5, sm: 2 }} sx={{ mb: 2.5 }}>
-        {LIVE_DATA_CARDS.map((card) => (
+        {liveDataCards.map((card) => (
           <Grid key={card.id} size={{ xs: 12, sm: 6, lg: 'auto' }} sx={{ flexGrow: 1, flexBasis: { lg: '18%' } }}>
             <LiveDataCard card={card} />
           </Grid>

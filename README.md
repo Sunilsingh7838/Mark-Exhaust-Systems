@@ -65,7 +65,8 @@ This is a client-side demonstration check, not production authentication. Replac
 ```text
 src/
   assets/          Brand assets used by the app
-  data/            Static dashboard fixtures and API adapter placeholder
+  data/            Static dashboard fixtures
+  services/api/    API clients for dashboard data
   features/
     auth/          Login experience
     comingSoon/    Shared placeholder page for unfinished modules
@@ -83,8 +84,18 @@ src/
   index.css        Browser-level resets
 ```
 
-## Replacing static data with an API
+## Live machine data API
 
-Dashboard fixtures and the `dashboardApi.getSummary()` placeholder live in `src/data/dashboardData.js`. Replace the fixture return with a request to the production API, then load the returned values from `src/features/dashboard/dashboard/DashboardPage.jsx`. Keep credentials, authorization tokens, and access checks on the server; do not treat the demo login as a security boundary.
+The Live Data tab loads machine readings from
+`{VITE_API_BASE_URL}/dashboard/search/{machineId}` using
+`src/services/api/liveDataApi.js`. Local development is configured for
+`http://localhost:8080/mark-exhaust/api/v1` and machine `Cell-03` in
+`.env.development`. Set `VITE_API_BASE_URL` and `VITE_DASHBOARD_MACHINE_ID` to
+the appropriate values when building for another environment. Live data
+refreshes every 10 seconds. Current and Voltage display as zero when the API
+does not provide those fields.
+
+Keep credentials, authorization tokens, and access checks on the server; do
+not treat the demo login as a security boundary.
 
 The local logo is `src/assets/mark-exhaust-logo.svg`; replace that asset with the approved company logo file when available.
