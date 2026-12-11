@@ -1,15 +1,21 @@
 import React from 'react';
-import { Box, Card, CardContent, Chip, Grid, Stack, Typography } from '@mui/material';
+import { Box, Card, CardContent, Grid, Stack, Typography } from '@mui/material';
 import SettingsIcon from '@mui/icons-material/Settings';
+import FactoryOutlinedIcon from '@mui/icons-material/FactoryOutlined';
+import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
+import LocalOfferIcon from '@mui/icons-material/LocalOffer';
 import LayersIcon from '@mui/icons-material/Layers';
 import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined';
 import BoltIcon from '@mui/icons-material/Bolt';
 import PowerIcon from '@mui/icons-material/Power';
 import DataTableCard from '../DataTableCard';
-import { LIVE_DATA_CARDS, LIVE_PRODUCTION_LOG } from '../../../data/dashboardData';
+import { LIVE_DATA_CARDS, LIVE_MACHINE_INFO_CARDS, LIVE_PRODUCTION_LOG } from '../../../data/dashboardData';
 
 const CARD_ICONS = {
   settings: SettingsIcon,
+  plant: FactoryOutlinedIcon,
+  machine: PrecisionManufacturingIcon,
+  machineId: LocalOfferIcon,
   production: LayersIcon,
   cycle: TimerOutlinedIcon,
   current: BoltIcon,
@@ -21,6 +27,7 @@ const PRODUCTION_LOG_COLUMNS = [
   { key: 'status', label: 'Status' },
   { key: 'count', label: 'Count (pcs)', align: 'right' },
   { key: 'cycleTime', label: 'Cycle Time (sec)', align: 'right' },
+  { key: 'downTime', label: 'Machine Down Time', align: 'right' },
   { key: 'current', label: 'Current (A)', align: 'right' },
   { key: 'voltage', label: 'Voltage (V)', align: 'right' },
 ];
@@ -104,6 +111,14 @@ export default function LiveDataPage() {
           }}
         /> */}
       </Stack>
+
+      <Grid container spacing={{ xs: 1.5, sm: 2 }} sx={{ mb: 1 }}>
+        {LIVE_MACHINE_INFO_CARDS.map((card) => (
+          <Grid key={card.id} size={{ xs: 12, sm: 6, lg: 4 }}>
+            <LiveDataCard card={card} />
+          </Grid>
+        ))}
+      </Grid>
 
       <Grid container spacing={{ xs: 1.5, sm: 2 }} sx={{ mb: 2.5 }}>
         {LIVE_DATA_CARDS.map((card) => (

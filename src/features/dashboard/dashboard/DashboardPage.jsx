@@ -126,7 +126,7 @@
 
 import React, { useEffect, useState } from "react";
 
-import { Box, CircularProgress, Fade, Grid } from "@mui/material";
+import { Box, CircularProgress, Fade, Grid, Typography } from "@mui/material";
 
 import { dashboardApi } from "../../../data/dashboardData";
 
@@ -182,6 +182,10 @@ export default function DashboardPage() {
   return (
     <Fade in timeout={400}>
       <Box>
+        <Typography variant="h5" fontWeight={800} color="text.primary" sx={{ mb: 2.5 }}>
+          Dashboard
+        </Typography>
+
         <KpiCardsGrid cards={summary.kpis} />
 
         <Grid container spacing={{ xs: 1.5, sm: 2 }} sx={{ mb: 2.5 }}>

@@ -17,8 +17,8 @@ export default function ShiftSummaryCard({ rows, totalRow }) {
         Shift-wise Production Summary (Today)
       </Typography>
 
-      <TableContainer sx={{ flexGrow: 1, overflowX: 'hidden' }}>
-        <Table size="small" sx={{ width: '100%', tableLayout: 'fixed' }}>
+      <TableContainer sx={{ flexGrow: 1, overflowX: { xs: 'auto', sm: 'hidden' } }}>
+        <Table size="small" sx={{ width: '100%', minWidth: { xs: 740, sm: '100%' }, tableLayout: 'fixed' }}>
           <TableHead>
             <TableRow>
               <TableCell sx={{ width: '22%' }}>Shift</TableCell>

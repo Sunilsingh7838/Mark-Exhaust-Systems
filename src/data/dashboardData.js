@@ -186,15 +186,21 @@ export const LIVE_DATA_CARDS = [
   { id: 'voltage', title: 'Voltage', value: '415.0', unit: 'V', icon: 'voltage', color: '#f59e0b' },
 ];
 
+export const LIVE_MACHINE_INFO_CARDS = [
+  { id: 'plant-name', title: 'Plant Name', value: 'Plant 01', icon: 'plant', color: '#34d399' },
+  { id: 'machine-name', title: 'Machine Name', value: 'MIG Welding Robot', icon: 'machine', color: '#22d3ee' },
+  { id: 'machine-id', title: 'Machine ID', value: 'MR-001', icon: 'machineId', color: '#22d3ee' },
+];
+
 export const LIVE_PRODUCTION_LOG = [
-  { time: '08:00', status: 'Running', count: 120, cycleTime: '50.2', current: '167.8', voltage: '414.9' },
-  { time: '09:00', status: 'Running', count: 125, cycleTime: '50.1', current: '168.4', voltage: '415.2' },
-  { time: '10:00', status: 'Running', count: 123, cycleTime: '50.0', current: '168.1', voltage: '415.0' },
-  { time: '11:00', status: 'Running', count: 124, cycleTime: '49.9', current: '168.7', voltage: '415.1' },
-  { time: '12:00', status: 'Stop', count: 0, cycleTime: '—', current: '—', voltage: '—' },
-  { time: '13:00', status: 'Running', count: 118, cycleTime: '50.3', current: '167.6', voltage: '414.8' },
-  { time: '14:00', status: 'Running', count: 122, cycleTime: '50.1', current: '168.3', voltage: '415.0' },
-  { time: '15:00', status: 'Running', count: 119, cycleTime: '50.0', current: '168.5', voltage: '415.0' },
+  { time: '08:00', status: 'Running', count: 120, cycleTime: '50.2', downTime: '00:00:00', current: '167.8', voltage: '414.9' },
+  { time: '09:00', status: 'Running', count: 125, cycleTime: '50.1', downTime: '00:00:00', current: '168.4', voltage: '415.2' },
+  { time: '10:00', status: 'Running', count: 123, cycleTime: '50.0', downTime: '00:00:00', current: '168.1', voltage: '415.0' },
+  { time: '11:00', status: 'Running', count: 124, cycleTime: '49.9', downTime: '00:00:00', current: '168.7', voltage: '415.1' },
+  { time: '12:00', status: 'Stop', count: 0, cycleTime: '—', downTime: '00:30:00', current: '—', voltage: '—' },
+  { time: '13:00', status: 'Running', count: 118, cycleTime: '50.3', downTime: '00:00:00', current: '167.6', voltage: '414.8' },
+  { time: '14:00', status: 'Running', count: 122, cycleTime: '50.1', downTime: '00:00:00', current: '168.3', voltage: '415.0' },
+  { time: '15:00', status: 'Running', count: 119, cycleTime: '50.0', downTime: '00:00:00', current: '168.5', voltage: '415.0' },
 ];
 
 export const QUALITY_DETAILS_DATA = [

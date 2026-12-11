@@ -16,7 +16,14 @@ export default function App() {
   const [activePage, setActivePage] = useState('dashboard');
 
   if (!user) {
-    return <LoginPage onLogin={(loggedInUser) => setUser(loggedInUser)} />;
+    return (
+      <LoginPage
+        onLogin={(loggedInUser) => {
+          setUser(loggedInUser);
+          setActivePage('live-data');
+        }}
+      />
+    );
   }
 
   const currentNavItem = NAVIGATION_ITEMS.find((item) => item.id === activePage);
